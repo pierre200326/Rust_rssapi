@@ -30,7 +30,7 @@ async fn main() {
     let db_url = env_get("DATABASE_URL");
     let jwt_secret = env_get("JWT_SECRET");
     let port = std::env::var("PORT").unwrap_or_else(|_| "8080".to_string());
-
+    //Connect db
     let db = match db::init(&db_url).await {
         Ok(db) => db,
         Err(err) => {
